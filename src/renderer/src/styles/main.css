@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+body {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.pet-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+}
+
+.pet-stage {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.pet-stage:active {
+  cursor: grabbing;
+}
+
+.pet-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pet-bubble {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  max-width: calc(100% - 28px);
+  transform: translateX(-50%);
+  padding: 7px 10px;
+  border: 1px solid rgba(43, 35, 29, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 252, 246, 0.94);
+  color: #2d241d;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: 0 8px 18px rgba(35, 28, 20, 0.12);
+}
+
+.pet-bubble.state-thinking {
+  background: rgba(234, 242, 255, 0.95);
+}
+
+.pet-bubble.state-working {
+  background: rgba(236, 249, 241, 0.95);
+}
+
+.pet-bubble.state-error {
+  background: rgba(255, 236, 232, 0.95);
+}
+
+.quick-input {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(43, 35, 29, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 252, 246, 0.96);
+  box-shadow: 0 10px 22px rgba(35, 28, 20, 0.14);
+}
+
+.quick-input input {
+  min-width: 0;
+  flex: 1;
+  height: 28px;
+  border: 1px solid rgba(43, 35, 29, 0.18);
+  border-radius: 6px;
+  padding: 0 8px;
+  color: #241c16;
+  background: white;
+  outline: none;
+}
+
+.quick-input button {
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 10px;
+  background: #3c6f5a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
