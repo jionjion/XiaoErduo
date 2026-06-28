@@ -100,7 +100,7 @@ Renderer 不直接使用 Node.js 或 Electron 主进程能力。
 当前实现：
 
 ```text
-StaticDogRenderer
+LayeredDogRenderer
 ```
 
 后续可新增：
@@ -111,6 +111,19 @@ Live2DDogRenderer
 ```
 
 只要继续实现同一个 `PetRenderer` 接口，就不用推翻主架构。
+
+`StaticDogRenderer` 仍保留为整图 fallback；当前 `App.vue` 默认使用 `LayeredDogRenderer`。
+
+当前动作系统规则：
+
+```text
+PetState   长期状态，例如 idle / happy / sleepy / thinking / working / error
+PetAction  短暂动作，例如 tap / jump / wave / play / run
+```
+
+`setState()` 只更新长期状态图。`playAction()` 临时切到动作图，动作计时结束后自动恢复到最新状态图。
+
+`LayeredDogRenderer` 使用分层 PNG 拼装小狗，并提供眨眼、尾巴摇、耳朵摆动、头部轻微跟随鼠标、点击反应等伪 Live2D 行为。
 
 ### Adapter
 
@@ -192,4 +205,3 @@ public/assets/dog/error.png
 - `PetController` 状态机。
 - `MockPetAdapter` 通信占位层。
 - 快速输入框占位交互。
-

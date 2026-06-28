@@ -107,8 +107,13 @@ export type PetState =
 export type PetAction =
   | "tap"
   | "jump"
-  | "wagTail"
+  | "wave"
+  | "play"
+  | "playBow"
   | "sleep"
+  | "run"
+  | "bone"
+  | "shy"
 
 export interface PetRenderer {
   load(): Promise<void>
@@ -276,17 +281,20 @@ error     出错
 
 ```text
 idle.png
-walk_01.png
-walk_02.png
 happy.png
-sleep.png
-touch.png
-drag.png
+sleepy.png
 thinking.png
 working.png
 error.png
-angry.png
-bored.png
+touch.png
+jump.png
+wave.png
+run.png
+play.png
+play_bow.png
+bone.png
+shy.png
+yawn_sleepy.png
 ```
 
 验收标准：

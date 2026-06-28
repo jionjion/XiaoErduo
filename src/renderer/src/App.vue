@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { MockPetAdapter } from './pet/adapters/MockPetAdapter'
-import { PetController, type PetSnapshot } from './pet/core/petController'
-import { StaticDogRenderer } from './pet/renderers/StaticDogRenderer'
+import { PetController } from './pet/core/petController'
+import { LayeredDogRenderer } from './pet/renderers/LayeredDogRenderer'
 
 const stageRef = ref<HTMLElement | null>(null)
-const snapshot = ref<PetSnapshot>({ state: 'idle', message: 'Ready' })
 const quickText = ref('')
 const inputOpen = ref(false)
 
 let controller: PetController | null = null
-let unsubscribe: (() => void) | null = null
 let pointerStart: { x: number; y: number } | null = null
 let dragging = false
 
@@ -18,19 +16,14 @@ onMounted(async () => {
   if (!stageRef.value) return
 
   controller = new PetController(
-    new StaticDogRenderer(stageRef.value),
+    new LayeredDogRenderer(stageRef.value),
     new MockPetAdapter()
   )
-
-  unsubscribe = controller.subscribe((next) => {
-    snapshot.value = next
-  })
 
   await controller.start()
 })
 
 onBeforeUnmount(() => {
-  unsubscribe?.()
   controller?.stop()
   window.petAPI.window.stopDrag()
 })
@@ -56,8 +49,8 @@ function onPointerUp(): void {
   if (dragging) {
     window.petAPI.window.stopDrag()
   } else {
-    controller?.playAction('tap', 'Woof!')
-    controller?.setState('happy', 'Woof!', true)
+    controller?.setState('happy', undefined, true)
+    controller?.playAction('tap')
   }
 
   dragging = false
@@ -90,14 +83,9 @@ async function submitQuickText(): Promise<void> {
       @dblclick.stop="toggleInput"
     />
 
-    <div class="pet-bubble" :class="`state-${snapshot.state}`">
-      {{ snapshot.message }}
-    </div>
-
     <form v-if="inputOpen" class="quick-input" @submit.prevent="submitQuickText">
       <input v-model="quickText" autofocus placeholder="Say something" />
       <button type="submit">Send</button>
     </form>
   </main>
 </template>
-
