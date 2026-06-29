@@ -1,18 +1,17 @@
+import { join } from 'node:path'
 import { BrowserWindow, Menu, Tray, app, nativeImage, type NativeImage } from 'electron'
 
-function createTrayIcon(): NativeImage {
-  const svg = [
-    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">',
-    '<rect width="32" height="32" rx="8" fill="#f4f0e8"/>',
-    '<circle cx="16" cy="17" r="9" fill="#6b4f3a"/>',
-    '<circle cx="12" cy="15" r="1.5" fill="#111827"/>',
-    '<circle cx="20" cy="15" r="1.5" fill="#111827"/>',
-    '<path d="M15 19h2l-1 1.5z" fill="#111827"/>',
-    '<path d="M9 9l-4 6 6-1zM23 9l4 6-6-1z" fill="#6b4f3a"/>',
-    '</svg>'
-  ].join('')
+function resolveTrayIconPath(): string {
+  // Packaged: resources/ is copied via electron-builder extraResources into
+  // process.resourcesPath. Dev: read straight from the project root resources/.
+  if (app.isPackaged) {
+    return join(process.resourcesPath, 'resources', 'icon.png')
+  }
+  return join(app.getAppPath(), 'resources', 'icon.png')
+}
 
-  return nativeImage.createFromDataURL(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)
+function createTrayIcon(): NativeImage {
+  return nativeImage.createFromPath(resolveTrayIconPath())
 }
 
 export function createAppTray(getPetWindow: () => BrowserWindow | null): Tray {
