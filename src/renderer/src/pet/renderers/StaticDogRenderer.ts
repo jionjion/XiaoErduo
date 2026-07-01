@@ -232,10 +232,9 @@ export class StaticDogRenderer implements PetRenderer {
 
     const width = this.app.renderer.width / this.app.renderer.resolution
     const height = this.app.renderer.height / this.app.renderer.resolution
-    const breathe = Math.sin(this.elapsed * Math.PI * 2 * 0.8)
     const actionProgress = Math.max(0, this.actionUntil - this.elapsed)
 
-    let yOffset = breathe * 4
+    let yOffset = 0
     let rotation = 0
 
     if (actionProgress > 0 && this.action) {
