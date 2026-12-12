@@ -1,0 +1,3 @@
+# Roslyn embeds these files as raw resources. Preserve their bytes on Windows.
+/config/model.example.json text eol=lf
+/native/app.manifest text eol=lf

@@ -1,52 +1,28 @@
-# Dependencies
-node_modules/
-
-# Build output
-out/
-dist/
-dist-electron/
+# Build and verification output
 release/
-build/
-
-# Vite / Electron cache
-.vite/
-.electron-vite/
-electron.vite.config.*.mjs
-
-# Local tool state
-.codegraph/
-.cursor/
-
-# TypeScript
-*.tsbuildinfo
-
-# Logs
+output/
+artifacts/
+bin/
+obj/
 logs/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-# Environment files
+# Private model settings, notebooks and local state
+config/model.local.json
+data/
 .env
 .env.*
 !.env.example
 
-# Test / coverage output
-coverage/
-.nyc_output/
-
-# Package manager cache
-.npm/
-.pnpm-store/
-
-# Editor / IDE
+# Local tools and editors
+.codegraph/
+.cursor/
 .vscode/
 .idea/
 *.swp
 *.swo
+*.user
+*.suo
 
 # OS files
 .DS_Store

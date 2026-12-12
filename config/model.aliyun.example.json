@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "provider": "auto",
+  "baseUrl": "https://YOUR_WORKSPACE_ID.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+  "model": "qwen3.8-flash",
+  "apiKey": "",
+  "pollIntervalMs": 300000,
+  "startupDelayMs": 15000,
+  "timeoutMs": 30000,
+  "maxRequestsPerHour": 30,
+  "activeIdleThresholdSeconds": 60,
+  "breakResetSeconds": 300,
+  "maxReplyCharacters": 160,
+  "maxOutputTokens": 1536
+}
